@@ -4705,7 +4705,7 @@ return 'en';
       { id: 'orientation', type: 'dropdown', label: 'Orientation', options: [{ value: 'vertical', label: 'Vertical' }, { value: 'horizontal', label: 'Horizontal' }], default: 'vertical' },
       { id: 'showEmptySlots', type: 'toggle', label: 'Show empty slots', default: false },
       { id: 'style', type: 'dropdown', label: 'Style', options: [{ value: 'wood', label: 'Wood' }, { value: 'dark', label: 'Dark' }, { value: 'transparent', label: 'Transparent' }], default: 'wood' },
-      { id: 'armorJsonURL', type: 'text', label: 'armor.json URL', default: 'https://celestarminefun.github.io/client/armor/armor.json' }
+      { id: 'armorJsonURL', type: 'text', label: 'armor.json URL', default: 'https://raw.githubusercontent.com/wladimirXpeterXkeppen/AEROClient.ArmorHUD/refs/heads/main/ArmorHUD' }
     ],
     init() {
       const st = this;
@@ -4817,7 +4817,7 @@ return 'en';
             ordered = picks.map(x => { if (seen.has(x)) return 0; seen.add(x); return x; });
           }
           while (ordered.length < 4) ordered.push(0);
-          if (!st._map && st._loadArmor) st._loadArmor(s.armorJsonURL || 'https://celestarminefun.github.io/client/armor/armor.json');
+          if (!st._map && st._loadArmor) st._loadArmor(s.armorJsonURL || 'https://raw.githubusercontent.com/wladimirXpeterXkeppen/AEROClient.ArmorHUD/refs/heads/main/ArmorHUD');
         } else if (alwaysShow) {
           // ★ alwaysShow は空スロットのみ(ダミーなし)
           ordered = [0, 0, 0, 0];
@@ -4835,7 +4835,7 @@ return 'en';
     },
     apply(enabled, store) {
       HUD.sync('armor');
-      if (enabled && this._loadArmor) this._loadArmor(store.armorJsonURL || 'https://celestarminefun.github.io/client/armor/armor.json');
+      if (enabled && this._loadArmor) this._loadArmor(store.armorJsonURL || 'https://raw.githubusercontent.com/wladimirXpeterXkeppen/AEROClient.ArmorHUD/refs/heads/main/ArmorHUD');
     },
     destroy() { clearInterval(this._loop); }
   });
