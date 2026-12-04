@@ -5284,7 +5284,7 @@ return 'en';
     destroy() { const st = this; if (st._audio) { try { st._audio.pause(); st._audio.src = ''; } catch (_) {} } }
   });
 
-  /* ===== MOD: Block Outline (Celestar port, no 3D face render) ===== */
+  /* ===== MOD: Block Outline===== */
   Mods.reg({
     id: 'blockoutline', name: 'Block Outline', category: 'Gameplay', icon: 'svg:cube3d',
     description: 'Highlight "Blocks Highlighting" mesh color (no 3D face render)',
